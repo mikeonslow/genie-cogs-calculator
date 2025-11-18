@@ -29,8 +29,46 @@ To learn more about Next.js, take a look at the following resources:
 
 You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
 
-## Deploy on Vercel
+## Deploy on GitHub Pages
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+This project is configured for static export and automatic deployment to GitHub Pages.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### Setup Instructions
+
+1. **Push your code to GitHub** if you haven't already:
+   ```bash
+   git add .
+   git commit -m "Configure for GitHub Pages"
+   git push origin master
+   ```
+
+2. **Enable GitHub Pages** in your repository:
+   - Go to your repository settings on GitHub
+   - Navigate to **Settings** → **Pages**
+   - Under "Build and deployment", select:
+     - **Source**: GitHub Actions
+   
+3. **Automatic Deployment**:
+   - Once configured, every push to the `master` branch will automatically build and deploy your site
+   - The workflow is defined in `.github/workflows/deploy.yml`
+
+4. **Access Your Site**:
+   - Your site will be available at: `https://[your-username].github.io/vcon-gpt-calculator/`
+
+### Manual Build
+
+To build the static site locally:
+
+```bash
+npm run build
+```
+
+The static files will be generated in the `out/` directory.
+
+### Configuration Notes
+
+- **basePath**: Set to `/vcon-gpt-calculator` in `next.config.ts` to match the GitHub repository name
+- **output**: Set to `'export'` for static site generation
+- **images.unoptimized**: Set to `true` since GitHub Pages doesn't support Next.js image optimization
+
+If your repository name is different, update the `basePath` in `next.config.ts` accordingly.
